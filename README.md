@@ -1,56 +1,164 @@
-# Welcome to your Expo app 👋
+# RabTech Mobile App Development – Offline-First Mobile Product Slice
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Intern:** Sudha M  
+**Intern ID:** `RAB-2026-D7603EE637`  
+**Project:** Offline-First Task Manager  
+**Technology:** React Native, Expo, TypeScript  
+**Audited Public Portal:** [Anna University](https://www.annauniv.edu/)
 
-## Get started
+## 1. Repository Architecture
 
-1. Install dependencies
+The project follows a modular architecture that separates navigation, reusable UI components, application state, and local data persistence.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+Mobile App Development Project/
+│
+├── src/
+│   ├── app/
+│   │   ├── _layout.tsx
+│   │   ├── index.tsx
+│   │   ├── add-task.tsx
+│   │   ├── edit-task.tsx
+│   │   └── explore.tsx
+│   │
+│   ├── components/
+│   │   └── Reusable UI Components
+│   │
+│   ├── constants/
+│   │   └── Application Constants
+│   │
+│   ├── contexts/
+│   │   └── task-context.tsx
+│   │
+│   ├── hooks/
+│   │   └── Custom React Hooks
+│   │
+│   └── global.css
+│
+├── assets/
+│   └── Images and Static Assets
+│
+├── scripts/
+│   └── Development Scripts
+│
+├── .vscode/
+├── .gitignore
+├── app.json
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── README.md
+└── LICENSE
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## 2. Module Boundaries
 
-### Other setup steps
+The application is divided into independent modules with clearly defined responsibilities.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Module | Responsibility |
+|---|---|
+| App / Navigation | Handles screen navigation and application layout using Expo Router. |
+| Task Management | Supports creating, viewing, editing, and deleting tasks. |
+| UI Components | Contains reusable interface components. |
+| Context Management | Maintains and shares task state using React Context. |
+| Local Storage | Persists task information on the device using AsyncStorage. |
+| Hooks | Provides reusable application logic. |
+| Constants | Stores shared application configuration and constant values. |
+| Assets | Contains static resources used by the application. |
 
-## Learn more
+### Module Interaction
 
-To learn more about developing your project with Expo, look at the following resources:
+```text
+          User Interface
+                |
+                v
+       Expo Router Screens
+                |
+                v
+        Task Management
+                |
+                v
+         Task Context
+                |
+                v
+       Local Data Storage
+          (AsyncStorage)
+                |
+                v
+       Persistent Task Data
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Architectural Principles
 
-## Join the community
+- **Separation of Concerns:** Each module has a specific responsibility.
+- **Reusability:** Shared UI and application logic can be reused.
+- **Maintainability:** Changes can be made within individual modules.
+- **Offline-First Design:** Core task operations do not require internet connectivity.
+- **Data Persistence:** Task information remains saved after restarting the application.
 
-Join our community of developers creating universal apps.
+## 3. Local Development Setup
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Prerequisites
+
+Install the following before running the project:
+
+- Node.js (LTS version)
+- npm
+- Visual Studio Code
+- Expo Go mobile application or an Android emulator
+
+### Step 1 – Clone the Repository
+
+```bash
+git clone https://github.com/sudha-mk/Offline-First-Task-Manager.git
+```
+
+### Step 2 – Navigate to the Project
+
+```bash
+cd Offline-First-Task-Manager
+```
+
+### Step 3 – Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 4 – Start the Development Server
+
+```bash
+npx expo start
+```
+
+### Step 5 – Run the Mobile Application
+
+- Scan the QR code using Expo Go.
+- Alternatively, press `A` to launch an available Android emulator.
+- Use the application to create, edit, view, and delete tasks.
+
+### Step 6 – Verify Offline Functionality
+
+1. Launch the application.
+2. Create and save a task.
+3. Enable Airplane Mode.
+4. Close and reopen the application.
+5. Verify that the saved task is still available.
+6. Test editing and deleting tasks while offline.
+
+## 4. Technology Stack
+
+| Technology | Usage |
+|---|---|
+| React Native | Mobile application interface |
+| Expo | Development environment |
+| TypeScript | Type-safe application development |
+| Expo Router | File-based navigation |
+| React Context API | Shared task state |
+| AsyncStorage | Local persistent storage |
+| CSS | Styling |
+
+## 5. Project Outcome
+
+The project demonstrates an offline-first mobile task management solution with local data persistence and essential task operations. It is structured to support future improvements and additional modules.
+
